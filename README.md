@@ -40,33 +40,7 @@ You are the ticket seller inside a theatre box office. Customers line up in a **
 
 ---
 
-## 🚀 How to Run Locally (VS Code)
 
-1. **Clone or open the project folder** in VS Code:
-   ```bash
-   git clone https://github.com/bhushanbhople90-netizen/ticket-counter-game.git
-   cd ticket-counter-game
-   ```
-2. **Option A – VS Code Live Server (Recommended):**
-   - Install the **Live Server** extension by Ritwick Dey in VS Code.
-   - Right-click `index.html` and choose **Open with Live Server**.
-3. **Option B – Node.js static server:**
-   ```bash
-   npx serve .
-   ```
-   Then open the printed `http://localhost:...` URL in your browser.
-4. **Option C – Direct File:**
-   - Double-click `index.html` to open it directly in any modern browser (no backend required).
-
----
-
-## 🌐 Deploying to GitHub Pages
-
-1. Open your repository on GitHub (`ticket-counter-game`).
-2. Go to **Settings → Pages**.
-3. Under **Build and deployment → Source**, select **Deploy from a branch**.
-4. Choose the **`main`** (or `master`) branch and **`/ (root)`** folder, then click **Save**.
-5. After ~1 minute, your live game URL (`https://bhushanbhople90-netizen.github.io/ticket-counter-game/`) will appear at the top of the Pages settings page.
 
 ---
 
