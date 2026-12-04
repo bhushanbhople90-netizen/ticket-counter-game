@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ticket Counter – Answer to Sell</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="home-screen" class="screen active" aria-label="Home Screen">
+      <div class="theatre-frame home-frame">
+        <!-- Decorative Theatre Curtains & Marquee -->
+        <div class="curtain curtain-left" aria-hidden="true"></div>
+        <div class="curtain curtain-right" aria-hidden="true"></div>
+        <div class="marquee-top" aria-hidden="true">
+          <div class="marquee-scallops" id="home-scallops"></div>
+        </div>
+
+        <div class="home-content">
+          <div class="home-badge">GAME 8 • FIFO QUEUE &amp; DSA CHALLENGE</div>
+          <div class="title-marquee">
+            <h1>TICKET COUNTER</h1>
+            <p class="subtitle">Answer to Sell</p>
+          </div>
+
+          <div class="home-stage-preview" aria-hidden="true">
+            <div class="mini-booth">
+              <div class="mini-booth-sign">TICKETS</div>
+              <div class="mini-booth-window">
+                <div class="seller-avatar waving">
+                  <div class="avatar-head">
+                    <div class="avatar-hair hair-bun"></div>
+                    <div class="avatar-face">
+                      <span class="eye"></span>
+                      <span class="eye"></span>
+                      <span class="smile"></span>
+                    </div>
+                  </div>
+                  <div class="avatar-torso"></div>
+                  <div class="waving-hand"></div>
+                </div>
+              </div>
+              <div class="mini-tickets-row">
+                <span class="tkt-slip">TKT</span>
+                <span class="tkt-slip">TKT</span>
+                <span class="tkt-slip">TKT</span>
+              </div>
+            </div>
+
+            <div class="home-dialogue-card">
+              <p class="quote">"Which data structure follows FIFO?"</p>
+              <p class="quote-sub">Solve DSA questions fast before customers lose patience!</p>
+              <div class="home-pills">
+                <span class="pill pill-blue">FIFO Queue</span>
+                <span class="pill pill-green">36 DSA Questions</span>
+                <span class="pill pill-pink">3 Lives</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-actions">
+            <button id="play-btn" class="btn-3d btn-green btn-lg" type="button">
+              <span class="btn-icon">🎟️</span> Play Game
+            </button>
+            <button id="how-to-play-btn" class="btn-3d btn-blue btn-lg" type="button">
+              <span class="btn-icon">📖</span> How to Play
+            </button>
+          </div>
+        </div>
+
+        <div class="wooden-floor-strip" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== GAMEPLAY SCREEN ==================== -->
+    <section id="game-screen" class="screen" aria-label="Gameplay Screen">
+      <div class="theatre-frame game-frame">
+        <!-- Theatre Top Valance & Marquee Bulbs -->
+        <div class="curtain curtain-left" aria-hidden="true"></div>
+        <div class="curtain curtain-right" aria-hidden="true"></div>
+        <div class="marquee-top" aria-hidden="true">
+          <div class="marquee-scallops" id="game-scallops"></div>
+        </div>
+
+        <!-- Top Controls & Banner -->
+        <header class="game-topbar">
+          <div class="topbar-left">
+            <button id="home-btn" class="pill-nav-btn" type="button" title="Return to Home Screen">
+              HOME SCREEN
+            </button>
+            <button id="restart-btn" class="pill-nav-btn pill-nav-restart" type="button" title="Restart Game">
+              ↻ RESTART
+            </button>
+          </div>
+
+          <div class="counter-banner">
+            <span>TICKET COUNTER</span>
+          </div>
+
+          <div class="topbar-right">
+            <div class="queue-status-pill" id="queue-progress-pill" title="Remaining customers in wave">
+              Queue: <strong id="queue-count-label">0</strong> • Wave: <strong id="wave-progress-label">0/12</strong>
+            </div>
+            <button id="sound-toggle-btn" class="icon-nav-btn" type="button" aria-label="Toggle Sound" title="Toggle Sound">
+              🔊
+            </button>
+          </div>
+        </header>
+
+        <!-- Main Theatre Stage -->
+        <main class="stage-grid">
+          <!-- Left: Ticket Booth -->
+          <div class="booth-column">
+            <div class="ticket-booth" id="ticket-booth">
+              <div class="booth-sign">TICKETS</div>
+              <div class="booth-window">
+                <div class="seller-avatar" id="seller-avatar">
+                  <div class="avatar-head">
+                    <div class="avatar-hair hair-bun"></div>
+                    <div class="avatar-face">
+                      <span class="eye"></span>
+                      <span class="eye"></span>
+                      <span class="smile"></span>
+                    </div>
+                  </div>
+                  <div class="avatar-torso"></div>
+                  <div class="waving-hand"></div>
+                </div>
+                <div class="booth-sill">
+                  <span class="tkt-slip">TKT</span>
+                  <span class="tkt-slip">TKT</span>
+                  <span class="tkt-slip">TKT</span>
+                </div>
+              </div>
+              <div class="booth-lower">
+                <div class="booth-panel"></div>
+              </div>
+            </div>
+            <div class="seller-label-badge">YOU (SELLER)</div>
+          </div>
+
+          <!-- Center: Speech Bubble, Customer FIFO Queue, Answer Buttons -->
+          <div class="center-column">
+            <!-- Speech Bubble & Queue Stage -->
+            <div class="queue-arena" id="queue-arena">
+              <!-- Question Speech Bubble positioned above FRONT customer -->
+              <div class="speech-bubble-wrap" id="speech-bubble-wrap">
+                <div class="speech-bubble" id="speech-bubble">
+                  <div class="question-meta">
+                    <span class="topic-badge" id="question-topic">Queue</span>
+                    <span class="fifo-tag">FRONT CUSTOMER</span>
+                  </div>
+                  <h2 class="question-text" id="question-text">Loading question...</h2>
+                  <p class="question-subtext" id="question-subtext">
+                    I will buy a ticket if you are right!
+                  </p>
+                </div>
+                <div class="speech-tail" aria-hidden="true"></div>
+              </div>
+
+              <!-- Flying feedback & animations layer -->
+              <div class="fx-layer" id="fx-layer" aria-hidden="true"></div>
+
+              <!-- Queue Container (FIFO Line) -->
+              <div class="queue-stage" id="queue-stage" aria-live="polite">
+                <!-- Customers rendered dynamically in slots 0..4 -->
+              </div>
+
+              <!-- FRONT & REAR Queue Indicators -->
+              <div class="queue-indicators" id="queue-indicators">
+                <span class="indicator-badge indicator-front" id="front-indicator">FRONT</span>
+                <span class="indicator-flow" aria-hidden="true">◀ DEQUEUE &nbsp;|&nbsp; FIFO LINE &nbsp;|&nbsp; ENQUEUE ◀</span>
+                <span class="indicator-badge indicator-rear" id="rear-indicator">REAR</span>
+              </div>
+            </div>
+
+            <!-- Answer Buttons on the Wooden Counter -->
+            <div class="counter-controls">
+              <div class="answer-grid" id="answer-grid" role="group" aria-label="Answer Options">
+                <button class="answer-btn btn-3d btn-blue" data-index="0" type="button"></button>
+                <button class="answer-btn btn-3d btn-green" data-index="1" type="button"></button>
+                <button class="answer-btn btn-3d btn-pink" data-index="2" type="button"></button>
+                <button class="answer-btn btn-3d btn-orange" data-index="3" type="button"></button>
+              </div>
+              <div class="feedback-banner" id="feedback-banner" aria-live="assertive"></div>
+            </div>
+          </div>
+
+          <!-- Right: Lives, Score, Sold, Timer HUD -->
+          <aside class="hud-column" aria-label="Game Status">
+            <div class="hud-card">
+              <div class="hud-card-header">LIVES</div>
+              <div class="hud-card-body">
+                <div class="hearts-row" id="hearts-row" aria-label="Remaining Lives">
+                  <span class="heart-icon alive" data-heart="0" aria-hidden="true">❤️</span>
+                  <span class="heart-icon alive" data-heart="1" aria-hidden="true">❤️</span>
+                  <span class="heart-icon alive" data-heart="2" aria-hidden="true">❤️</span>
+                </div>
+
+                <div class="score-block">
+                  <span class="score-label">SCORE</span>
+                  <span class="score-value" id="score-value">0</span>
+                </div>
+
+                <div class="hud-pill hud-pill-sold">
+                  Sold: <strong id="sold-value">0</strong>
+                </div>
+
+                <div class="hud-pill hud-pill-time">
+                  Time <strong id="timer-value">0:00</strong>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </main>
+
+        <!-- Wooden Counter Floor -->
+        <div class="wooden-counter-floor" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW TO PLAY MODAL ==================== -->
+    <div id="how-to-play-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="how-to-title" hidden>
+      <div class="modal-card cartoon-card">
+        <div class="modal-header-pill">HOW TO PLAY</div>
+        <h2 id="how-to-title">Welcome to the Ticket Counter!</h2>
+        <ul class="rules-list">
+          <li><strong>FIFO Queue:</strong> Customers enter at the <strong>REAR</strong> and are served at the <strong>FRONT</strong> one by one.</li>
+          <li><strong>Answer to Sell:</strong> Read the front customer's DSA question and pick the right option (or press keys <code>1</code>–<code>4</code>).</li>
+          <li><strong>Correct Answer:</strong> Earn <strong>+10 points</strong>, sell <strong>1 ticket</strong>, and dequeue the happy customer!</li>
+          <li><strong>Anger Meter:</strong> Each customer's anger rises over time. Wrong answers boost anger faster!</li>
+          <li><strong>3 Lives:</strong> If a customer's anger hits <strong>100%</strong>, they storm off and you lose <strong>1 heart</strong>.</li>
+          <li><strong>Win Condition:</strong> Serve all <strong>12 customers</strong> before losing all 3 lives!</li>
+        </ul>
+        <button id="close-how-to-btn" class="btn-3d btn-green" type="button">Got It!</button>
+      </div>
+    </div>
+
+    <!-- ==================== GAME OVER OVERLAY ==================== -->
+    <div id="gameover-screen" class="modal-overlay end-screen" role="dialog" aria-modal="true" aria-labelledby="gameover-title" hidden>
+      <div class="modal-card cartoon-card end-card gameover-card">
+        <div class="end-emoji" aria-hidden="true">💔😤</div>
+        <h2 id="gameover-title">GAME OVER!</h2>
+        <p class="end-subtitle">Too many angry customers stormed out of the theatre!</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Final Score</span>
+            <span class="stat-val" id="go-score">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Tickets Sold</span>
+            <span class="stat-val" id="go-sold">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Lives Lost</span>
+            <span class="stat-val" id="go-lives-lost">3</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Time</span>
+            <span class="stat-val" id="go-time">0:00</span>
+          </div>
+        </div>
+        <div class="end-actions">
+          <button id="go-restart-btn" class="btn-3d btn-green" type="button">↻ Restart</button>
+          <button id="go-home-btn" class="btn-3d btn-blue" type="button">🏠 Home</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VICTORY OVERLAY ==================== -->
+    <div id="victory-screen" class="modal-overlay end-screen" role="dialog" aria-modal="true" aria-labelledby="victory-title" hidden>
+      <div class="confetti-container" id="confetti-container" aria-hidden="true"></div>
+      <div class="modal-card cartoon-card end-card victory-card">
+        <div class="end-emoji" aria-hidden="true">🎟️🏆🎉</div>
+        <h2 id="victory-title">SHOWTIME VICTORY!</h2>
+        <p class="end-subtitle">Congratulations! You handled the entire ticket queue like a DSA pro!</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Final Score</span>
+            <span class="stat-val" id="vic-score">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Tickets Sold</span>
+            <span class="stat-val" id="vic-sold">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Lives Left</span>
+            <span class="stat-val" id="vic-lives">3</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Time</span>
+            <span class="stat-val" id="vic-time">0:00</span>
+          </div>
+        </div>
+        <div class="end-actions">
+          <button id="vic-play-again-btn" class="btn-3d btn-green" type="button">🎟️ Play Again</button>
+          <button id="vic-home-btn" class="btn-3d btn-blue" type="button">🏠 Home</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
